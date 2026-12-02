@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ULBI Vector Map Tiles</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#152536;background:#f5f7fa}header{padding:20px max(18px,calc((100vw - 1000px)/2));background:#102a43;color:#fff}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#d5e2ee}main{max-width:1000px;margin:22px auto;padding:0 16px}.panel{background:white;border:1px solid #dbe3ea;border-radius:12px;padding:16px;margin-bottom:14px}.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:4px;font-size:13px}input{width:90px;padding:9px;border:1px solid #cbd5e1;border-radius:8px}button{padding:10px 16px;border:0;border-radius:8px;color:white;background:#0878e8;font-weight:700;cursor:pointer}#tile{display:block;max-width:100%;width:512px;image-rendering:pixelated;background:#f5f7fa;border:1px solid #ccd5df;margin-top:12px}code{background:#edf2f7;padding:2px 5px;border-radius:4px}#status{color:#526579;font-size:13px;margin-top:8px}</style>
+</head>
+<body><header><h1>ULBI · Vector Map Tile (Raster XYZ)</h1><p>GeoJSON rasterizado sebagai piramida tile PNG untuk hosting statis GitHub Pages.</p></header>
+<main><section class="panel"><h2>Jelajahi tile</h2><div class="controls"><label>Zoom z<input id="z" type="number" min="14" max="19" value="17"></label><label>Kolom x<input id="x" type="number" min="0" value="104703"></label><label>Baris y<input id="y" type="number" min="0" value="68044"></label><button id="show">Tampilkan</button></div><img id="tile" alt="Raster map tile"><div id="status"></div><p>Pola URL: <code>./tiles/{z}/{x}/{y}.png</code>. Untuk peta slippy-map, XYZ memakai origin kiri atas dan koordinat Web Mercator.</p></section>
+<section class="panel"><h2>Tile yang tersedia</h2><p>Generator hanya membuat tile yang menutupi data ULBI. Batas zoom bawaan z14–z19 dapat diubah saat membuat piramida.</p><img id="preview" alt="Pratinjau tile tingkat z17" style="max-width:100%;width:256px;image-rendering:pixelated"></section></main>
+<script type="module">
+const tile=document.querySelector('#tile'), status=document.querySelector('#status');
+function show(){const z=+document.querySelector('#z').value,x=+document.querySelector('#x').value,y=+document.querySelector('#y').value;tile.src=`./tiles/${z}/${x}/${y}.png`;tile.onload=()=>status.textContent=`Berhasil: /vmt/tiles/${z}/${x}/${y}.png`;tile.onerror=()=>status.textContent=`Tile tidak ditemukan (${z}/${x}/${y}); generate tile dahulu atau pilih x/y yang tersedia.`;}
+document.querySelector('#show').addEventListener('click',show);document.querySelector('#preview').src='./tiles/17/104703/68044.png';show();
+</script></body></html>
