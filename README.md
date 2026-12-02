@@ -39,4 +39,4 @@ curl -f -sS -o /dev/null -w "%{http_code} %{content_type}\n" "https://<OWNER>.gi
 curl -f -sS -o /dev/null -w "%{http_code} %{content_type}\n" "https://<OWNER>.github.io/<REPO>/vmt/tiles/19/418811/272176.png"
 ```
 
-Untuk uji lokal: `python -m http.server 8000` lalu jalankan permintaan yang sama dengan `http://localhost:8000/vmt/tiles/...`. Tersedia [video tutorial MP4](vmt/tutorial-vmt.mp4) dan [naskah/adegan tutorial](vmt/VIDEO-TUTORIAL.md).
+Untuk uji lokal: `python -m http.server 8000` lalu jalankan permintaan yang sama dengan `http://localhost:8000/vmt/tiles/...`.
