@@ -72,6 +72,7 @@ def main():
     min_lon, max_lon = min(p[0] for p in coords), max(p[0] for p in coords)
     min_lat, max_lat = min(p[1] for p in coords), max(p[1] for p in coords)
     count = 0
+    tile_index = {"scheme": "XYZ", "tile_size": TILE_SIZE, "zooms": {}}
     for z in range(args.min_zoom, args.max_zoom + 1):
         nw = lonlat_to_pixel(min_lon, max_lat, z)
         se = lonlat_to_pixel(max_lon, min_lat, z)
@@ -82,7 +83,10 @@ def main():
                 dest = args.output / str(z) / str(x) / f"{y}.png"
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 render_tile(features, z, x, y).save(dest, optimize=True)
+                tile_index["zooms"].setdefault(str(z), []).append({"x": x, "y": y})
                 count += 1
+    tile_index["tile_count"] = count
+    (args.output / "tile-index.json").write_text(json.dumps(tile_index, separators=(",", ":")), encoding="utf-8")
     print(f"{count} tiles PNG dibuat: z{args.min_zoom}–z{args.max_zoom} di {args.output}")
     print(f"Extent sumber: lon {min_lon:.6f}..{max_lon:.6f}, lat {min_lat:.6f}..{max_lat:.6f}")
 
