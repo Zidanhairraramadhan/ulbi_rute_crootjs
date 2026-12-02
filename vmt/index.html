@@ -1,37 +1,588 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43"><meta name="description" content="Peta tile raster kampus ULBI, dijelajahi dari piramida XYZ.">
-<title>Peta Tile ULBI</title>
-<style>
-:root{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:#12283d;background:#f2f5f7;font-synthesis:none;text-rendering:optimizeLegibility;--navy:#102a43;--blue:#1267b2;--muted:#627386;--line:#dce4e9}
-*{box-sizing:border-box}body{margin:0;min-height:100vh}.topbar{height:68px;display:flex;align-items:center;gap:13px;padding:0 max(24px,calc((100vw - 1240px)/2));color:#fff;background:var(--navy)}.brandmark{width:36px;height:36px;border:1px solid #85b6d5;border-radius:10px;display:grid;place-items:center;color:#bfe4fa;font-weight:800;letter-spacing:-1px}.brand h1{font-size:16px;line-height:1.2;margin:0}.brand p{font-size:11px;color:#bfd0de;margin:4px 0 0}.toplinks{margin-left:auto;color:#c9d9e6;font-size:12px}.wrap{max-width:1240px;margin:0 auto;padding:30px 24px 48px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#537590}.intro h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;margin:7px 0 5px;color:#142c42}.intro p{margin:0;color:var(--muted);font-size:14px}.coverage{font-size:12px;color:#496176;background:white;border:1px solid var(--line);border-radius:999px;padding:9px 13px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;align-items:stretch}.mapcard,.sidecard{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px #102a4308;overflow:hidden}.maptop{height:54px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #e8edf0}.maptop strong{font-size:13px}.live{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:11px;color:#3e795a}.live i{display:block;width:7px;height:7px;border-radius:50%;background:#48a979}.mapstage{height:min(66vh,650px);min-height:400px;position:relative;overflow:hidden;display:grid;place-items:center;background-color:#e9efeb;background-image:linear-gradient(45deg,#e1e9e4 25%,transparent 25%),linear-gradient(-45deg,#e1e9e4 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e1e9e4 75%),linear-gradient(-45deg,transparent 75%,#e1e9e4 75%);background-size:26px 26px;background-position:0 0,0 13px,13px -13px,-13px 0}#mosaic{display:block;width:min(100%,680px);height:100%;max-height:100%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 8px 20px #20394824)}.mapbadge{position:absolute;top:14px;left:14px;padding:7px 10px;background:#ffffffec;border:1px solid #dce4e9;border-radius:8px;font-size:11px;color:#42586a;box-shadow:0 2px 7px #102a4310}.attribution{position:absolute;right:10px;bottom:9px;color:#617385;background:#ffffffdf;border-radius:5px;padding:4px 7px;font-size:10px}.mapbottom{min-height:46px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid #e8edf0;color:#718092;font-size:11px}.sidecard{padding:18px}.sidecard h3{font-size:14px;margin:0 0 5px}.sidecard .sub{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 18px}.zoomrow{display:flex;align-items:center;gap:8px}.step{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy);font-size:18px;cursor:pointer}.zoomnum{font-size:14px;font-weight:750;min-width:60px;text-align:center}.zoomslider{width:100%;accent-color:var(--blue);margin:14px 0 4px}.zoombounds{display:flex;justify-content:space-between;color:#8995a0;font-size:10px}.divider{height:1px;background:#edf0f2;margin:18px 0}.metric{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:11px 0;color:#687b8d}.metric strong{color:#213d54;font-weight:650}.urltitle{font-size:11px;font-weight:750;color:#415a6e;margin:0 0 7px}.urlbox{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;color:#31516b;background:#f4f7f9;border:1px solid #e6ecef;border-radius:8px;padding:9px;line-height:1.6}.copy{width:100%;margin-top:8px;padding:9px;border:1px solid #cbd9e2;border-radius:8px;background:#fff;color:#245477;font-weight:700;font-size:12px;cursor:pointer}.tip{font-size:11px;line-height:1.55;color:#708091;margin:14px 0 0}.zoomlist{display:flex;gap:5px;margin-top:12px}.zchip{flex:1;border:1px solid #dfe6ea;border-radius:6px;background:#fff;color:#64788a;font-size:10px;padding:6px 0;cursor:pointer}.zchip[aria-pressed=true]{color:#fff;background:#1a5b89;border-color:#1a5b89}.footer{font-size:11px;color:#718092;padding:17px 2px 0;display:flex;justify-content:space-between;gap:10px}.footer a{color:#346b91;text-decoration:none}@media(max-width:820px){.wrap{padding:24px 16px 36px}.layout{grid-template-columns:1fr}.mapstage{height:55vh;min-height:340px}.sidecard{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.sidecard h3,.sidecard .sub,.sidecard .zoomrow,.sidecard .zoomslider,.sidecard .zoombounds,.sidecard .zoomlist{grid-column:1/-1}.divider{display:none}.metric{margin:9px 0}.urltitle{margin-top:8px}}@media(max-width:520px){.topbar{height:60px;padding:0 15px}.toplinks{display:none}.wrap{padding-top:20px}.intro{display:block}.coverage{display:inline-block;margin-top:12px}.maptop{height:48px}.mapstage{min-height:320px;height:48vh}.sidecard{display:block}.sidecard .divider{display:block}.footer{display:block;line-height:1.7}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Peta tile raster kampus ULBI, dijelajahi dari piramida XYZ di GitHub Pages.">
+  <title>Vector Map Tile ULBI — Piramida XYZ</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --blue: #0284c7;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--navy);
+      background: radial-gradient(circle at top right, #e0f2fe 0%, var(--bg) 42%);
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #172554 100%);
+      color: #fff;
+      padding: 16px max(20px, calc((100vw - 1240px) / 2));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brandmark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #7dd3fc;
+      letter-spacing: -0.04em;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 3px 0 0; font-size: 12.5px; color: #cbd5e1; }
+    nav.navpills {
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navpills a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .navpills a.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .navpills a:hover:not(.active) { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 20px 44px;
+    }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .intro h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      letter-spacing: -0.03em;
+      margin: 6px 0 4px;
+    }
+    .intro p { margin: 0; color: var(--muted); font-size: 14px; }
+    .coverage {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy-soft);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 15px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      white-space: nowrap;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 20px;
+      align-items: start;
+    }
+    .mapcard, .sidecard {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .maptop {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .maptop strong { font-size: 14px; }
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--navy-soft);
+      cursor: pointer;
+      margin-left: auto;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 999px;
+      user-select: none;
+    }
+    .toggle input { accent-color: var(--blue); margin: 0; cursor: pointer; }
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #059669;
+    }
+    .live i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+    .mapstage {
+      height: min(64vh, 620px);
+      min-height: 390px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background-color: #edf2f7;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    #mosaic {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      cursor: crosshair;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .mapbadge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 11px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy-soft);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .attribution {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+    }
+    .mapbottom {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      background: #fafbfc;
+    }
+    .sidecard { padding: 20px; }
+    .sidecard h3 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .sidecard .sub { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+    .zoomrow { display: flex; align-items: center; gap: 10px; }
+    .step {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step:hover { background: #e2e8f0; }
+    .zoomnum { font-size: 16px; font-weight: 700; min-width: 56px; text-align: center; }
+    .zoomslider { width: 100%; accent-color: var(--blue); margin: 14px 0 4px; cursor: pointer; }
+    .zoombounds { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .zoomlist { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; }
+    .zchip {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .zchip[aria-pressed=true] {
+      color: #fff;
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+    .divider { height: 1px; background: var(--line); margin: 18px 0; }
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      margin: 9px 0;
+      color: var(--muted);
+    }
+    .metric strong { color: var(--navy); font-weight: 650; }
+    .pyramid-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .p-row { display: grid; grid-template-columns: 32px 1fr 48px; align-items: center; gap: 8px; font-size: 11.5px; }
+    .p-track { height: 7px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .p-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #0284c7); border-radius: 999px; }
+    .urltitle { font-size: 12px; font-weight: 700; color: var(--navy-soft); margin: 0 0 6px; }
+    .urlbox {
+      font: 11px ui-monospace, SFMono-Regular, Consolas, monospace;
+      word-break: break-all;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      line-height: 1.55;
+    }
+    .btnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .copy {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy:hover { background: #e0f2fe; }
+    .tip { font-size: 11.5px; line-height: 1.55; color: var(--muted); margin: 12px 0 0; }
+    .footer {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 18px 2px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .mapstage { height: 52vh; min-height: 330px; }
+    }
+  </style>
 </head>
 <body>
-<header class="topbar"><div class="brandmark">UL</div><div class="brand"><h1>ULBI · Peta Kampus</h1><p>Raster map tiles · XYZ / Web Mercator</p></div><span class="toplinks">Katalog tile statis · GitHub Pages</span></header>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brandmark">UL</div>
+      <div>
+        <h1>ULBI · Vector Map Tile (VMT)</h1>
+        <p>Raster tile pyramid · Skema Web Mercator XYZ · GitHub Pages</p>
+      </div>
+    </div>
+    <nav class="navpills" aria-label="Navigasi utama">
+      <a href="../">Rute Kampus</a>
+      <a href="./" class="active">Vector Map Tile (VMT)</a>
+    </nav>
+  </div>
+</header>
 <main class="wrap">
-  <section class="intro"><div><div class="eyebrow">Peta kampus</div><h2>Jelajahi tile ULBI</h2><p>Susunan tile di area kampus ditampilkan bersama agar peta mudah dibaca.</p></div><div class="coverage" id="coverage">Memuat data tile…</div></section>
-  <section class="layout">
-    <article class="mapcard"><div class="maptop"><strong>Universitas Logistik dan Bisnis Internasional</strong><span class="live"><i></i><span id="mapState">Memuat peta</span></span></div><div class="mapstage"><canvas id="mosaic" aria-label="Peta tile raster kampus ULBI"></canvas><span class="mapbadge" id="mapBadge">XYZ · z17</span><span class="attribution">Sumber: data GeoJSON kampus ULBI</span></div><div class="mapbottom"><span>Bangunan</span><span>·</span><span>Jalan dan lorong yang tersedia di data</span><span style="margin-left:auto" id="dimensions"></span></div></article>
-    <aside class="sidecard"><h3>Atur tingkat detail</h3><p class="sub">Pilih tingkat zoom untuk melihat susunan tile pada detail berbeda.</p><div class="zoomrow"><button class="step" id="less" aria-label="Kurangi zoom">−</button><span class="zoomnum" id="zoomLabel">z17</span><button class="step" id="more" aria-label="Tambah zoom">+</button></div><input class="zoomslider" id="zoom" type="range" min="0" max="5" step="1" value="3" aria-label="Tingkat zoom"><div class="zoombounds"><span>Area luas</span><span>Detail tinggi</span></div><div class="zoomlist" id="zoomlist"></div><div class="divider"></div><div class="metric"><span>Tile pada zoom ini</span><strong id="tileCount">—</strong></div><div class="metric"><span>Ukuran tile</span><strong>256 × 256 px</strong></div><div class="metric"><span>Koordinat</span><strong id="xyCount">—</strong></div><div class="divider"></div><p class="urltitle">URL tile XYZ</p><div class="urlbox" id="tileUrl">Memuat…</div><button class="copy" id="copyUrl">Salin URL tile</button><p class="tip">Setiap gambar adalah satu tile. Halaman ini merangkai tile yang tersedia pada tingkat zoom terpilih.</p></aside>
+  <section class="intro">
+    <div>
+      <div class="eyebrow">Piramida Tile XYZ</div>
+      <h2>Jelajahi Potongan Tile ULBI</h2>
+      <p>Klik tile pada kanvas untuk melihat koordinat <code>{z}/{x}/{y}.png</code> dan perintah uji <code>curl</code>.</p>
+    </div>
+    <div class="coverage" id="coverage">Memuat data tile…</div>
   </section>
-  <footer class="footer"><span>Tile raster dibuat dari footprint dan garis GeoJSON yang tersedia; cakupan saat ini terbatas pada area kampus.</span><a href="../">Kembali ke pencarian rute →</a></footer>
+  <section class="layout">
+    <article class="mapcard">
+      <div class="maptop">
+        <strong>Universitas Logistik dan Bisnis Internasional</strong>
+        <label class="toggle"><input type="checkbox" id="showGrid" checked> Grid XYZ</label>
+        <span class="live"><i></i><span id="mapState">Memuat peta</span></span>
+      </div>
+      <div class="mapstage">
+        <canvas id="mosaic" aria-label="Peta tile raster kampus ULBI"></canvas>
+        <span class="mapbadge" id="mapBadge">XYZ · z18</span>
+        <span class="attribution">Sumber: ulbi.geojson · 256×256 PNG</span>
+      </div>
+      <div class="mapbottom">
+        <span>Bangunan &amp; jalan kampus</span>
+        <span>·</span>
+        <span id="selectedTileInfo">Klik tile untuk inspeksi</span>
+        <span style="margin-left:auto" id="dimensions"></span>
+      </div>
+    </article>
+    <aside class="sidecard">
+      <h3>Tingkat Detail (Zoom)</h3>
+      <p class="sub">Pilih zoom level untuk melihat piramida potongan raster.</p>
+      <div class="zoomrow">
+        <button class="step" id="less" aria-label="Kurangi zoom">−</button>
+        <span class="zoomnum" id="zoomLabel">z18</span>
+        <button class="step" id="more" aria-label="Tambah zoom">+</button>
+      </div>
+      <input class="zoomslider" id="zoom" type="range" min="0" max="5" step="1" value="4" aria-label="Tingkat zoom">
+      <div class="zoombounds"><span>Area luas</span><span>Detail tinggi</span></div>
+      <div class="zoomlist" id="zoomlist"></div>
+
+      <div class="divider"></div>
+      <div class="metric"><span>Tile pada zoom ini</span><strong id="tileCount">—</strong></div>
+      <div class="metric"><span>Ukuran per tile</span><strong>256 × 256 px</strong></div>
+      <div class="metric"><span>Susunan grid (X × Y)</span><strong id="xyCount">—</strong></div>
+      <div class="pyramid-bars" id="pyramidBars"></div>
+
+      <div class="divider"></div>
+      <p class="urltitle">Endpoint Tile &amp; Uji cURL</p>
+      <div class="urlbox" id="tileUrl">Memuat…</div>
+      <div class="btnrow">
+        <button class="copy" id="copyUrl">Salin URL</button>
+        <button class="copy" id="copyCurl">Salin cURL</button>
+      </div>
+      <p class="tip">Setiap sel grid adalah 1 berkas PNG statis di <code>/vmt/tiles/{z}/{x}/{y}.png</code> tanpa bentrok dengan halaman utama.</p>
+    </aside>
+  </section>
+  <footer class="footer">
+    <span>Server VMT statis berjalan di subdirektori <code>/vmt/</code> pada GitHub Pages.</span>
+    <a href="../">← Kembali ke Pencarian Rute</a>
+  </footer>
 </main>
 <script type="module">
-const canvas=document.querySelector('#mosaic'),ctx=canvas.getContext('2d'),slider=document.querySelector('#zoom');
-const ui={label:document.querySelector('#zoomLabel'),count:document.querySelector('#tileCount'),xy:document.querySelector('#xyCount'),url:document.querySelector('#tileUrl'),badge:document.querySelector('#mapBadge'),dims:document.querySelector('#dimensions'),state:document.querySelector('#mapState'),coverage:document.querySelector('#coverage')};
-let index,currentZoom=17,loaded=[],paintVersion=0;
-function zooms(){return Object.keys(index.zooms).map(Number).sort((a,b)=>a-b)}
-function tileURL(z,t){return `./tiles/${z}/${t.x}/${t.y}.png`}
-function paint(){const list=index.zooms[currentZoom]||[];const xs=[...new Set(list.map(t=>t.x))].sort((a,b)=>a-b),ys=[...new Set(list.map(t=>t.y))].sort((a,b)=>a-b);if(!list.length)return;
- const version=++paintVersion,z=currentZoom;const cols=xs.length,rows=ys.length;canvas.width=cols*256;canvas.height=rows*256;ctx.fillStyle='#e5ece8';ctx.fillRect(0,0,canvas.width,canvas.height);loaded=[];
- let remaining=list.length;
- for(const t of list){const im=new Image();im.onload=()=>{if(version!==paintVersion)return;ctx.drawImage(im,(t.x-xs[0])*256,(t.y-ys[0])*256);if(--remaining===0)ui.state.textContent=`Tile z${z} tersedia`};im.onerror=()=>{if(version!==paintVersion)return;if(--remaining===0)ui.state.textContent='Sebagian tile gagal dimuat'};im.src=tileURL(z,t);loaded.push(im)}
- ui.label.textContent=`z${currentZoom}`;ui.count.textContent=list.length;ui.xy.textContent=`${cols} × ${rows}`;ui.badge.textContent=`XYZ · z${currentZoom}`;ui.dims.textContent=`${cols*256} × ${rows*256} px`;const first=list[Math.floor((list.length-1)/2)];ui.url.textContent=tileURL(currentZoom,first);document.querySelectorAll('.zchip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.z===currentZoom)));slider.value=zooms().indexOf(currentZoom);
+const canvas = document.querySelector('#mosaic');
+const ctx = canvas.getContext('2d');
+const slider = document.querySelector('#zoom');
+const showGrid = document.querySelector('#showGrid');
+const ui = {
+  label: document.querySelector('#zoomLabel'),
+  count: document.querySelector('#tileCount'),
+  xy: document.querySelector('#xyCount'),
+  url: document.querySelector('#tileUrl'),
+  badge: document.querySelector('#mapBadge'),
+  dims: document.querySelector('#dimensions'),
+  state: document.querySelector('#mapState'),
+  coverage: document.querySelector('#coverage'),
+  selected: document.querySelector('#selectedTileInfo'),
+  bars: document.querySelector('#pyramidBars'),
+};
+
+let index, currentZoom = 18, selectedTile = null, paintVersion = 0;
+let currentGrid = { xs: [], ys: [], list: [] };
+
+const zooms = () => Object.keys(index.zooms).map(Number).sort((a, b) => a - b);
+const tilePath = (z, t) => `./tiles/${z}/${t.x}/${t.y}.png`;
+const fullTileUrl = (z, t) => new URL(tilePath(z, t), location.href).href;
+
+function updateSelectedUI() {
+  if (!selectedTile) return;
+  const full = fullTileUrl(currentZoom, selectedTile);
+  ui.url.textContent = full;
+  ui.selected.textContent = `Tile aktif: z=${currentZoom}, x=${selectedTile.x}, y=${selectedTile.y}`;
 }
-function setZoom(z){currentZoom=z;paint()}
-try{const res=await fetch('./tiles/tile-index.json');if(!res.ok)throw Error('Indeks tile belum tersedia');index=await res.json();const zs=zooms();const zchips=document.querySelector('#zoomlist');zchips.replaceChildren(...zs.map(z=>{const b=document.createElement('button');b.className='zchip';b.dataset.z=z;b.textContent=`z${z}`;b.onclick=()=>setZoom(z);return b}));slider.min=0;slider.max=zs.length-1;currentZoom=zs.includes(18)?18:zs[Math.floor(zs.length/2)];ui.coverage.textContent=`${zs.length} tingkat zoom · ${index.tile_count} tile`;slider.oninput=()=>setZoom(zs[+slider.value]);document.querySelector('#less').onclick=()=>setZoom(zs[Math.max(0,zs.indexOf(currentZoom)-1)]);document.querySelector('#more').onclick=()=>setZoom(zs[Math.min(zs.length-1,zs.indexOf(currentZoom)+1)]);document.querySelector('#copyUrl').onclick=async()=>{const url=new URL(ui.url.textContent,location.href).href;await navigator.clipboard.writeText(url);document.querySelector('#copyUrl').textContent='Tersalin';setTimeout(()=>document.querySelector('#copyUrl').textContent='Salin URL tile',1400)};paint()}catch(e){ui.state.textContent='Data tile tidak tersedia';ui.coverage.textContent='Gagal memuat tile';console.error(e)}
+
+function drawOverlay(xs, ys, z) {
+  if (!showGrid.checked) return;
+  ctx.save();
+  for (let ix = 0; ix < xs.length; ix++) {
+    for (let iy = 0; iy < ys.length; iy++) {
+      const px = ix * 256, py = iy * 256;
+      const isSel = selectedTile && selectedTile.x === xs[ix] && selectedTile.y === ys[iy];
+      ctx.strokeStyle = isSel ? '#0284c7' : 'rgba(15, 23, 42, 0.18)';
+      ctx.lineWidth = isSel ? 4 : 1.5;
+      ctx.setLineDash(isSel ? [] : [6, 5]);
+      ctx.strokeRect(px + 1, py + 1, 254, 254);
+      ctx.setLineDash([]);
+      ctx.fillStyle = isSel ? '#0284c7' : 'rgba(15, 23, 42, 0.72)';
+      ctx.fillRect(px + 8, py + 8, 128, 22);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 11px ui-monospace, Consolas, monospace';
+      ctx.fillText(`${z}/${xs[ix]}/${ys[iy]}`, px + 14, py + 23);
+    }
+  }
+  ctx.restore();
+}
+
+function paint() {
+  const list = index.zooms[currentZoom] || [];
+  if (!list.length) return;
+  const xs = [...new Set(list.map(t => t.x))].sort((a, b) => a - b);
+  const ys = [...new Set(list.map(t => t.y))].sort((a, b) => a - b);
+  currentGrid = { xs, ys, list };
+  if (!selectedTile || !list.some(t => t.x === selectedTile.x && t.y === selectedTile.y)) {
+    selectedTile = list[Math.floor((list.length - 1) / 2)];
+  }
+
+  const version = ++paintVersion;
+  const z = currentZoom;
+  const cols = xs.length, rows = ys.length;
+  canvas.width = cols * 256;
+  canvas.height = rows * 256;
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  let remaining = list.length;
+  const images = new Map();
+
+  for (const t of list) {
+    const im = new Image();
+    im.onload = () => {
+      if (version !== paintVersion) return;
+      images.set(`${t.x}/${t.y}`, im);
+      ctx.drawImage(im, (t.x - xs[0]) * 256, (t.y - ys[0]) * 256);
+      if (--remaining === 0) {
+        drawOverlay(xs, ys, z);
+        ui.state.textContent = `Tile z${z} siap`;
+      }
+    };
+    im.onerror = () => {
+      if (version !== paintVersion) return;
+      if (--remaining === 0) ui.state.textContent = 'Sebagian tile gagal dimuat';
+    };
+    im.src = tilePath(z, t);
+  }
+
+  ui.label.textContent = `z${currentZoom}`;
+  ui.count.textContent = `${list.length} tile`;
+  ui.xy.textContent = `${cols} × ${rows}`;
+  ui.badge.textContent = `XYZ · z${currentZoom}`;
+  ui.dims.textContent = `${cols * 256} × ${rows * 256} px`;
+  updateSelectedUI();
+
+  document.querySelectorAll('.zchip').forEach(b =>
+    b.setAttribute('aria-pressed', String(+b.dataset.z === currentZoom))
+  );
+  slider.value = zooms().indexOf(currentZoom);
+}
+
+function setZoom(z) {
+  currentZoom = z;
+  selectedTile = null;
+  paint();
+}
+
+canvas.addEventListener('click', e => {
+  if (!currentGrid.xs.length) return;
+  const rect = canvas.getBoundingClientRect();
+  const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+  const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+  const ix = Math.min(currentGrid.xs.length - 1, Math.max(0, Math.floor(cx / 256)));
+  const iy = Math.min(currentGrid.ys.length - 1, Math.max(0, Math.floor(cy / 256)));
+  selectedTile = { x: currentGrid.xs[ix], y: currentGrid.ys[iy] };
+  paint();
+});
+
+showGrid.addEventListener('change', () => paint());
+
+try {
+  const res = await fetch('./tiles/tile-index.json');
+  if (!res.ok) throw Error('Indeks tile belum tersedia');
+  index = await res.json();
+  const zs = zooms();
+  const maxTiles = Math.max(...zs.map(z => index.zooms[z].length));
+
+  document.querySelector('#zoomlist').replaceChildren(...zs.map(z => {
+    const b = document.createElement('button');
+    b.className = 'zchip';
+    b.dataset.z = z;
+    b.textContent = `z${z}`;
+    b.onclick = () => setZoom(z);
+    return b;
+  }));
+
+  ui.bars.replaceChildren(...zs.map(z => {
+    const count = index.zooms[z].length;
+    const row = document.createElement('div');
+    row.className = 'p-row';
+    row.innerHTML = `<span>z${z}</span><div class="p-track"><div class="p-fill" style="width:${Math.max(8, (count / maxTiles) * 100)}%"></div></div><span style="text-align:right;color:#475569">${count}</span>`;
+    return row;
+  }));
+
+  slider.min = 0;
+  slider.max = zs.length - 1;
+  currentZoom = zs.includes(18) ? 18 : zs[Math.floor(zs.length / 2)];
+  ui.coverage.textContent = `${zs.length} level zoom (z${zs[0]}–z${zs[zs.length - 1]}) · ${index.tile_count} tile`;
+
+  slider.oninput = () => setZoom(zs[+slider.value]);
+  document.querySelector('#less').onclick = () => setZoom(zs[Math.max(0, zs.indexOf(currentZoom) - 1)]);
+  document.querySelector('#more').onclick = () => setZoom(zs[Math.min(zs.length - 1, zs.indexOf(currentZoom) + 1)]);
+
+  document.querySelector('#copyUrl').onclick = async () => {
+    await navigator.clipboard.writeText(ui.url.textContent);
+    const btn = document.querySelector('#copyUrl');
+    btn.textContent = 'Tersalin!';
+    setTimeout(() => btn.textContent = 'Salin URL', 1400);
+  };
+  document.querySelector('#copyCurl').onclick = async () => {
+    const cmd = `curl -f -sS -o /dev/null -w "%{http_code} %{content_type}\\n" "${ui.url.textContent}"`;
+    await navigator.clipboard.writeText(cmd);
+    const btn = document.querySelector('#copyCurl');
+    btn.textContent = 'cURL Tersalin!';
+    setTimeout(() => btn.textContent = 'Salin cURL', 1400);
+  };
+
+  paint();
+} catch (e) {
+  ui.state.textContent = 'Data tile tidak tersedia';
+  ui.coverage.textContent = 'Gagal memuat tile';
+  console.error(e);
+}
 </script>
-</body></html>
+</body>
+</html>

@@ -1,42 +1,82 @@
-# Rute Kampus ULBI — CrootJS
+# Rute Kampus ULBI — CrootJS & Vector Map Tile (VMT)
 
-Aplikasi peta statis untuk GitHub Pages. Menggunakan CrootJS untuk interaksi DOM, SVG untuk menggambar peta, dan algoritma Dijkstra sederhana untuk mencari jalur dari titik berangkat ke titik tujuan. Tidak memakai React, Leaflet, Google Maps SDK, atau framework frontend lain.
+Aplikasi peta statis kampus ULBI untuk GitHub Pages. Proyek ini memiliki dua fitur utama yang berjalan berdampingan tanpa saling bertabrakan:
 
-## File
-- `index.html` — halaman utama dan tampilan.
-- `app.js` — pemrosesan GeoJSON, gambar SVG, pemilihan asal/tujuan, dan perhitungan rute.
-- `ulbi.geojson` — data GeoJSON yang diberikan pengguna, termasuk footprint gedung dan LineString jalan/lorong.
+1. **Rute Kampus (`/`)** — Pencarian rute antar gedung berbasis GeoJSON, CrootJS, SVG, dan algoritma Dijkstra.
+2. **Vector Map Tile (`/vmt/`)** — Server tile raster statis skema piramida Web Mercator XYZ (`{z}/{x}/{y}.png`) dari data `ulbi.geojson`.
 
-## Jalankan lokal
-Karena browser membatasi `fetch()` dari file lokal, jalankan lewat server statis. Cara sederhana di VS Code: gunakan ekstensi Live Server lalu buka `index.html`.
+---
 
-## Deploy ke GitHub Pages
-1. Buat repository GitHub baru, misalnya `ulbi-rute-crootjs`.
-2. Upload ketiga file utama (`index.html`, `app.js`, `ulbi.geojson`) dan README.
-3. Buka **Settings → Pages**.
-4. Pada **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu tekan **Save**.
-6. Tunggu proses selesai; alamat Pages akan muncul di halaman Settings → Pages.
+## Struktur File
+- `index.html` — Halaman utama pencarian rute kampus.
+- `app.js` — Pemrosesan `ulbi.geojson`, rendering peta SVG, dan perhitungan rute Dijkstra.
+- `ulbi.geojson` — Data spasial gedung, titik, dan polyline jalan/lorong kampus ULBI.
+- `vmt/index.html` — Penjelajah piramida tile XYZ interaktif (grid overlay, inspeksi klik tile, dan generator perintah `curl`).
+- `vmt/generate_tiles.py` — Skrip Python (Pillow) dengan *2x supersampling* untuk memotong `ulbi.geojson` menjadi tile PNG `256×256` sebanyak rentang zoom yang diinginkan.
+- `vmt/tiles/{z}/{x}/{y}.png` — Direktori hasil piramida tile (`z14`–`z19`, total 36 tile) dan `tile-index.json`.
+- `NASKAH_VIDEO_TUTORIAL.md` — Naskah dokumentasi video tutorial pembuatan dan pengujian VMT.
 
-## Catatan akurasi
-Rute hanya dihitung dari LineString jalan/lorong yang tersedia di GeoJSON yang diberikan. Data awal berisi sedikit polyline, bukan jaringan jalan kampus yang lengkap, sehingga beberapa rute bisa menjadi perkiraan atau berupa sambungan antarbagian. Untuk navigasi akurat, tambahkan polyline jalan yang saling terhubung dan verifikasi nama serta posisi gedung.
+---
 
-## Vector Map Tile (VMT)
-Tambahan VMT ada di folder `vmt/`, sehingga tidak bentrok dengan halaman rute utama. GitHub Pages tidak menjalankan server dinamis; implementasi ini menyajikan PNG statis dengan URL XYZ `/vmt/tiles/{z}/{x}/{y}.png`.
+## Menjalankan Secara Lokal
 
-1. Pasang Python 3 dan Pillow (`python -m pip install Pillow`).
-2. Dari root repository, buat piramida zoom 14–19: `python vmt/generate_tiles.py --min-zoom 14 --max-zoom 19`.
-3. Commit folder `vmt/` termasuk `tiles/` yang dihasilkan, lalu aktifkan GitHub Pages dari branch utama dan folder root.
-4. Buka `https://<OWNER>.github.io/<REPO>/vmt/` untuk melihat tile. Untuk project Pages, prefix `<REPO>` diperlukan.
+Karena browser membatasi `fetch()` pada protokol `file://`, jalankan server HTTP statis dari root repository:
 
-Generator membuat PNG 256×256 dari `ulbi.geojson` dengan koordinat Web Mercator XYZ. GeoJSON ini mencakup area kampus kecil, sehingga hasil saat ini 36 tile pada enam tingkat zoom. Tile bukan peta dasar nasional; di luar footprint data, belum ada tile. Skema `tiles/z/x/y.png` sesuai XYZ (origin kiri atas).
-
-Contoh pengujian setelah deploy (ganti `<OWNER>` dan `<REPO>` dengan alamat repository):
-
-```sh
-curl -f -sS -o /dev/null -w "%{http_code} %{content_type}\n" "https://<OWNER>.github.io/<REPO>/vmt/tiles/14/13087/8505.png"
-curl -f -sS -o /dev/null -w "%{http_code} %{content_type}\n" "https://<OWNER>.github.io/<REPO>/vmt/tiles/17/104703/68044.png"
-curl -f -sS -o /dev/null -w "%{http_code} %{content_type}\n" "https://<OWNER>.github.io/<REPO>/vmt/tiles/19/418811/272176.png"
+```bash
+python -m http.server 8000
 ```
 
-Untuk uji lokal: `python -m http.server 8000` lalu jalankan permintaan yang sama dengan `http://localhost:8000/vmt/tiles/...`.
+Lalu buka:
+- Halaman Rute: `http://localhost:8000/`
+- Halaman VMT: `http://localhost:8000/vmt/`
+
+---
+
+## Membuat Ulang Piramida Tile (Zoom Kustom)
+
+1. Pastikan Python 3 dan Pillow terpasang:
+   ```bash
+   python -m pip install Pillow
+   ```
+2. Jalankan generator dengan rentang zoom sesuai kebutuhan (contoh `z14` sampai `z19`):
+   ```bash
+   python vmt/generate_tiles.py --min-zoom 14 --max-zoom 19 --clean
+   ```
+
+### Ringkasan Piramida Tile Saat Ini (`z14`–`z19`)
+| Zoom (`z`) | Grid (`X × Y`) | Jumlah Tile | Contoh Koordinat (`z/x/y`) |
+|---|---|---|---|
+| `14` | `1 × 1` | 1 | `14/13087/8505.png` |
+| `15` | `1 × 1` | 1 | `15/26175/17011.png` |
+| `16` | `1 × 1` | 1 | `16/52351/34022.png` |
+| `17` | `2 × 2` | 4 | `17/104703/68044.png` |
+| `18` | `3 × 3` | 9 | `18/209406/136089.png` |
+| `19` | `4 × 5` | 20 | `19/418812/272178.png` |
+
+---
+
+## Pengujian Endpoint Tile dengan `curl`
+
+### Uji Lokal (`localhost:8000`)
+```bash
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "http://localhost:8000/vmt/tiles/14/13087/8505.png"
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "http://localhost:8000/vmt/tiles/17/104703/68044.png"
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "http://localhost:8000/vmt/tiles/18/209406/136089.png"
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "http://localhost:8000/vmt/tiles/19/418812/272178.png"
+```
+
+### Uji GitHub Pages
+```bash
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "https://zidanhairraramadhan.github.io/ulbi_rute_crootjs/vmt/tiles/14/13087/8505.png"
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "https://zidanhairraramadhan.github.io/ulbi_rute_crootjs/vmt/tiles/17/104703/68044.png"
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "https://zidanhairraramadhan.github.io/ulbi_rute_crootjs/vmt/tiles/18/209406/136089.png"
+curl -f -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}B\n" "https://zidanhairraramadhan.github.io/ulbi_rute_crootjs/vmt/tiles/19/418812/272178.png"
+```
+
+---
+
+## Deploy ke GitHub Pages
+1. Push seluruh file (termasuk `vmt/tiles/`) ke branch `main`.
+2. Buka **Settings → Pages** di repository GitHub.
+3. Pada **Build and deployment**, pilih **Deploy from a branch** → branch `main`, folder `/ (root)`, lalu **Save**.
+4. Akses aplikasi utama di `https://zidanhairraramadhan.github.io/ulbi_rute_crootjs/` dan server VMT di `https://zidanhairraramadhan.github.io/ulbi_rute_crootjs/vmt/`.
